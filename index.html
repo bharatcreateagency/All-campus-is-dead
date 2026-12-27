@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101b20">
+  <title>All Campus Is Dead · School Survival</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="crest" viewBox="0 0 40 46"><path d="M20 2 37 8v17c0 9-8 15-17 19C11 40 3 34 3 25V8Z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M10 15h20v3H10zm3 5h3v10h-3zm6 0h3v10h-3zm6 0h3v10h-3zM10 32h20v2H10zM10 13l10-6 10 6z" fill="currentColor"/></symbol>
+    <symbol id="pulse" viewBox="0 0 24 24"><path d="M2 13h5l3-8 4 15 3-7h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="mapicon" viewBox="0 0 24 24"><path d="m3 5 6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15m6-12v15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  </svg>
+  <main class="app">
+    <header class="topbar">
+      <div class="identity"><svg class="crest"><use href="#crest"/></svg><div><strong>ALL CAMPUS IS DEAD</strong><span>SCHOOL SURVIVAL</span></div></div>
+      <div class="top-right"><span class="live"><i></i><span id="session">CAMPUS OFFLINE</span></span><button id="radioQuick" class="small-btn radio-quick" aria-expanded="false" disabled>Radio <span id="radioBadge" class="radio-badge">2</span><kbd>T</kbd></button><button id="mapQuick" class="small-btn" aria-expanded="false" disabled>Map <kbd>M</kbd></button><button id="pauseBtn" class="small-btn" disabled>Pause <kbd>Esc</kbd></button></div>
+    </header>
+    <div class="workspace">
+      <section class="viewport" id="viewport" aria-label="Game area">
+        <canvas id="gameCanvas" aria-label="Top-down school campus game"></canvas>
+        <div class="screen-grain"></div>
+        <div class="menu-layer" id="menu">
+          <div class="menu-content">
+            <div class="eyebrow"><span class="red-dot"></span> EMERGENCY BROADCAST / 01</div>
+            <h1>ALL CAMPUS<br><em>IS DEAD</em></h1>
+            <div class="subtitle">SCHOOL SURVIVAL</div>
+            <p>The last school bell has rung. Explore the campus, find supplies and guide survivors to safety.</p>
+            <div class="menu-actions">
+              <button class="primary" id="newBtn">New game <span>→</span></button>
+              <button id="continueBtn" disabled>Continue</button>
+              <button id="settingsBtn">Settings</button>
+              <button id="helpBtn">How to play</button>
+            </div>
+          </div>
+          <div class="menu-caption"><span>SECTOR 01</span> MAIN SCHOOL BUILDING</div>
+        </div>
+        <div id="playHud" class="play-hud hidden">
+          <div class="location"><i></i><span id="location">Classroom 01</span></div>
+          <div id="prompt" class="prompt hidden"></div>
+          <div id="toast" class="toast hidden" role="status"></div>
+          <div id="timer" class="timer hidden"></div>
+          <button id="centerScene" class="scene-center hidden">Center view <kbd>Home</kbd></button>
+        </div>
+        <div id="overlay" class="overlay hidden"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="eyebrow" id="dialogKicker"></div><h2 id="dialogTitle"></h2><div id="dialogBody"></div></div></div>
+        <div class="touch-controls" id="touchControls">
+          <div class="dpad"><button data-hold="up">▲</button><div><button data-hold="left">◀</button><button data-hold="down">▼</button><button data-hold="right">▶</button></div></div>
+          <div class="touch-actions"><div><button data-hold="run">Run</button><button data-action="crouch">Sneak</button><button data-action="dodge">Dodge</button><button data-action="tools">More</button></div><div><button data-action="interact">E</button><button data-action="push">F</button><button data-action="decoy">Toss</button><button data-action="inventory">Bag</button></div></div>
+        </div>
+        <section id="mapPanel" class="map-panel hidden" aria-label="Live campus map">
+          <div class="map-panel-head">
+            <div><div class="eyebrow">FIELD NAVIGATION</div><strong>Campus map</strong></div>
+            <button id="closeMap" aria-label="Close map">Close <kbd>M</kbd></button>
+          </div>
+          <div class="map-toolbar">
+            <div class="map-floors"><button id="mapCampus">Campus</button><button id="mapRoof">Rooftop</button></div>
+            <div class="map-tools"><button id="mapMinus" aria-label="Zoom out">−</button><span id="mapZoom">1.0×</span><button id="mapPlus" aria-label="Zoom in">+</button><button id="mapFollow">Follow player</button></div>
+          </div>
+          <div class="map-surface"><canvas id="detailMap" tabindex="0" aria-label="Scrollable campus map. Drag to pan, use plus and minus to zoom."></canvas></div>
+          <div class="map-panel-foot">
+            <div class="map-instructions" id="mapHint">Scroll to zoom · Drag to pan · Shift + scroll moves sideways</div>
+            <div class="map-instructions">Gold squares mark hiding spots · Rings mark shared locations</div>
+            <div class="friend-list" id="friendList" aria-label="Survivor locations"></div>
+          </div>
+        </section>
+        <section id="radioPanel" class="radio-panel hidden" aria-label="Survivor radio">
+          <div class="radio-head">
+            <div><div class="eyebrow">SURVIVOR CHANNEL</div><strong>Field radio</strong></div>
+            <button id="closeRadio">Close <kbd>T</kbd></button>
+          </div>
+          <div class="radio-frequency"><i></i> LOCAL RADIO NETWORK <span>LIVE</span></div>
+          <div id="radioMessages" class="radio-messages" role="log" aria-live="polite"></div>
+          <div class="radio-compose">
+            <label for="radioFriend">Contact</label>
+            <select id="radioFriend" aria-label="Radio contact"></select>
+            <div class="radio-commands">
+              <button data-radio="locate">Ask location</button><button data-radio="myLocation">Share mine</button><button data-radio="follow">Follow me</button>
+              <button data-radio="safe">Go to reception</button><button data-radio="hide">Stay hidden</button>
+            </div>
+            <form id="radioForm"><input id="radioText" maxlength="160" placeholder="Write a message…" aria-label="Message to survivor" autocomplete="off"><button type="submit">Send</button></form>
+          </div>
+        </section>
+      </section>
+      <aside class="sidebar">
+        <div class="side-heading"><div class="eyebrow">FIELD MONITOR</div><svg><use href="#pulse"/></svg></div>
+        <div class="meter"><div><span>Health</span><b id="healthVal">100</b></div><div class="track"><i id="healthBar" class="health"></i></div></div>
+        <div class="meter"><div><span>Stamina</span><b id="staminaVal">100</b></div><div class="track"><i id="staminaBar" class="stamina"></i></div></div>
+        <div class="threat-status"><i></i><span id="threatVal">No nearby threats</span></div>
+        <div class="mini-meters"><div><span>Hunger</span><b id="hungerVal">100</b><div class="track"><i id="hungerBar"></i></div></div><div><span>Thirst</span><b id="thirstVal">100</b><div class="track"><i id="thirstBar"></i></div></div></div>
+        <section class="side-section">
+          <div class="section-heading"><span>Campus map</span><button id="mapBtn" class="map-open" disabled>Expand <kbd>M</kbd></button></div>
+          <button id="mapPreview" class="map-wrap map-preview" aria-label="Expand campus map" disabled><canvas id="mapCanvas" width="260" height="175" aria-label="Campus minimap"></canvas></button>
+          <div class="map-legend"><span><i class="player-dot"></i> You</span><span><i class="friend-dot"></i> Friend</span><span><i class="enemy-dot"></i> Threat</span><span><i class="exit-dot"></i> Exit</span></div>
+        </section>
+        <section class="side-section objective">
+          <div class="eyebrow">CURRENT OBJECTIVE <span id="missionCount">01 / 06</span></div>
+          <h3 id="missionTitle">The outbreak</h3><p id="missionDesc">Leave the classroom and reach the corridor.</p>
+          <div class="progress" id="progress"></div>
+        </section>
+        <section class="side-section log"><div class="eyebrow">FIELD LOG</div><div id="logEntries"><p>Waiting for deployment.</p></div></section>
+        <button id="bagBtn" class="bag-btn" disabled>Inventory <kbd>I</kbd></button>
+      </aside>
+    </div>
+    <footer class="footer"><div><kbd>W A S D</kbd> Move <kbd>Shift</kbd> Run <kbd>C</kbd> Crouch <kbd>E</kbd> Interact <kbd>F</kbd> Push</div><div><kbd>M</kbd> Map <kbd>Home</kbd> Center view <kbd>I</kbd> Inventory</div></footer>
+  </main>
+  <script src="world.js"></script><script src="art.js"></script><script src="core.js"></script><script src="map-view.js"></script><script src="ui.js"></script>
+</body>
+</html>

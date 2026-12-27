@@ -1,0 +1,154 @@
+/* Crimson emergency lighting and the field radio interface. */
+:root{
+  --bg:#10090c;--panel:#1b1115;--line:#4d2830;--muted:#bba6a8;
+  --ink:#f2e8e4;--amber:#e6a465;--red:#e05b59;--green:#83bba6;
+}
+body{background:#10090c}
+.topbar{
+  background:linear-gradient(105deg,#231116 0%,#170e12 58%,#210e13 100%);
+  border-bottom:1px solid #713039;box-shadow:0 3px 18px #07030580;z-index:6;
+}
+.topbar:after{
+  content:"";position:absolute;top:0;left:0;right:0;height:3px;pointer-events:none;
+  background:linear-gradient(90deg,#7e1725,#e34b50 30%,#661722 70%,#a32a36);
+}
+.crest{color:#ee6461;filter:drop-shadow(0 0 7px #ae293b70)}
+.identity strong{color:#f6e7e3;letter-spacing:.16em}.identity span{color:#d2918d}
+.live{color:#d6a7a3}.live i{background:#df5553;box-shadow:0 0 9px #d93443}
+button{background:#301b21;border-color:#66303a;color:#f0e3df}
+button:hover:not(:disabled){background:#49252c;border-color:#bf5658}
+button:focus-visible{outline-color:#f0aa73}
+kbd{background:#2a181d;border-color:#67363e;color:#e6c6bb}
+.primary{background:linear-gradient(180deg,#b83340,#85202e);border-color:#dc5b5d;color:#fff1e9;box-shadow:0 3px 12px #7e142750}
+.primary:hover:not(:disabled){background:#ba3945;border-color:#f08278}
+.menu-layer{
+  background:
+    radial-gradient(ellipse at 0% 100%,#50101b90,transparent 48%),
+    linear-gradient(90deg,#16090eeF 0%,#1e0b12e5 29%,#250e17a0 53%,#1f0a1230 80%,transparent 100%);
+}
+.menu-layer:after{
+  content:"";position:absolute;right:0;top:0;width:min(26%,220px);height:140px;
+  pointer-events:none;opacity:.72;background-repeat:no-repeat;background-position:top right;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 140'%3E%3Cg fill='%23731c29'%3E%3Cpath d='M220 0H96l14 7 26 1 11 8 22 2 10 8 18 4 23 16z'/%3E%3Cpath d='M203 14l-8 22 4 16-5 19 5 8 4-22-2-16 8-18zM174 11l-7 17 3 13-4 20 4 5 5-23-3-12 8-15zM144 6l-9 13 3 12-3 10 4 3 5-18-2-8 7-9z'/%3E%3Ccircle cx='185' cy='83' r='3'/%3E%3Ccircle cx='161' cy='72' r='2'/%3E%3Ccircle cx='128' cy='37' r='3'/%3E%3Ccircle cx='211' cy='100' r='2'/%3E%3C/g%3E%3C/svg%3E");
+}
+.menu-content{position:relative;padding-left:21px;border-left:2px solid #a9323e}
+.menu-content:before{
+  content:"";position:absolute;left:-4px;top:0;width:6px;height:46px;
+  background:#e65b5b;box-shadow:0 0 18px #d53648;
+}
+.menu-content .eyebrow{color:#e6978a;letter-spacing:.18em}
+.red-dot{background:#e84e54;box-shadow:0 0 12px #e84e5480}
+.menu-content h1{
+  color:#f2e9e1;text-shadow:0 3px 0 #290a12,0 0 28px #6c142b80;
+  letter-spacing:-.06em;
+}
+.menu-content h1 em{
+  color:#df4e55;text-shadow:0 3px 0 #4c0d19,0 0 25px #9e253a70;
+}
+.subtitle{color:#d99d92;letter-spacing:.32em}
+.menu-content p{color:#ddc9c4}
+.menu-caption{color:#e0c0b6}.menu-caption span{color:#ec8d7c;border-color:#a64b46}
+.viewport{background:#210d14}
+.viewport:after{
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  box-shadow:inset 0 0 32px 2px #31071180;
+}
+.viewport.danger:after{
+  box-shadow:inset 0 0 70px 13px #790d22a0;
+  animation:danger-breathe 3.5s ease-in-out infinite;
+}
+@keyframes danger-breathe{0%,100%{opacity:.65}50%{opacity:1}}
+.screen-grain{
+  background:repeating-linear-gradient(0deg,transparent,transparent 3px,#25030828 4px);
+}
+.sidebar{
+  background:
+    radial-gradient(ellipse at 100% 0%,#40151e70,transparent 43%),
+    linear-gradient(180deg,#201318,#160e12);
+  border-left:1px solid #74323b;box-shadow:inset 3px 0 14px #0d050750;
+}
+.side-heading{
+  padding-bottom:9px;border-bottom:1px solid #66313a;
+  background:repeating-linear-gradient(135deg,transparent 0 5px,#a9303918 5px 8px) right bottom/72px 8px no-repeat;
+}
+.eyebrow{color:#c99a94}.side-heading svg,.section-heading svg{color:#e36a64}
+.side-section{border-top:1px solid #522831}
+.section-heading,.objective h3{color:#f1ded8}
+.meter>div:first-child,.mini-meters>div{color:#dcc6c1}
+.track{height:7px;background:#3a2028;border:1px solid #522630}
+.track .health{background:linear-gradient(90deg,#7c1d2a,#e45a5b)}
+.track .stamina{background:linear-gradient(90deg,#a65e37,#e6a465)}
+.mini-meters .track i{background:#b77658}
+.threat-status{background:#28151b;border-color:#64313a;color:#e3bcb2}
+.threat-status i{background:#8db9a7}.threat-status.alert i{background:#f05a5b;box-shadow:0 0 9px #ec454e}
+.objective{
+  border:1px solid #66303a;border-left:3px solid #bd4048;border-radius:4px;
+  padding:11px;background:linear-gradient(105deg,#371820,#241318);
+}
+.objective .eyebrow span,.progress i.current{color:#f08c7c}
+.progress i{background:#503039}.progress i.current{background:#e35b58}.progress i.done{background:#8a9d80}
+.objective p,.log p{color:#d1b8b2}.log p{border-color:#49252c}
+.map-wrap,.map-surface{background:#170c11;border-color:#64313b}
+.map-panel,.radio-panel,.dialog{
+  background:linear-gradient(155deg,#2c171e,#190f14 75%);
+  border-color:#77343e;box-shadow:0 14px 45px #080205b0;
+}
+.map-panel-head,.radio-head{border-bottom:1px solid #63303a}
+.map-panel button.selected{background:#a32f3b;border-color:#d45b59;color:#fff1e9}
+.map-panel-foot{border-top:1px solid #48252e}
+.location,.prompt,.toast,.timer,.scene-center{
+  background:#210f16ed;border-color:#75343e;color:#f0d6cb;
+}
+.location i{background:#e76a5d;box-shadow:0 0 8px #cc3943}
+.timer{color:#ff8a7d}.toast{color:#f0bd9f}
+.overlay{background:#10060bd1}
+.dialog h2,.map-panel-head strong,.radio-head strong{color:#f5e4de}
+.dialog p,.dialog-row small,.map-instructions{color:#d0b7b2}
+.dialog-row{border-color:#512a33}
+.footer{
+  background:repeating-linear-gradient(135deg,#2b141a 0 6px,#241017 6px 12px);
+  border-top:1px solid #67303a;color:#d1b4af;
+}
+.map-floors button.selected,.map-tools button.selected{background:#a32f3b;border-color:#d45b59;color:#fff1e9}
+.radio-quick{border-color:#aa4149}.radio-badge{
+  display:inline-grid;place-items:center;min-width:17px;height:17px;padding:0 4px;
+  background:#bc3442;color:#fff1e8;border-radius:20px;font-size:10px;margin-left:3px;
+}
+.radio-panel{
+  position:absolute;z-index:4;top:52px;left:16px;width:min(390px,calc(100% - 32px));
+  height:min(540px,calc(100% - 68px));display:flex;flex-direction:column;
+  border:1px solid #77343e;border-radius:8px;overflow:hidden;
+}
+.radio-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;flex:none}
+.radio-head strong{font-size:21px}.radio-head button,.radio-commands button,.radio-message button{font-size:11px;padding:6px 8px}
+.radio-frequency{
+  display:flex;align-items:center;gap:7px;padding:7px 14px;color:#dfaca4;
+  background:repeating-linear-gradient(135deg,#421d26 0 6px,#36171e 6px 12px);
+  font-size:9px;font-weight:700;letter-spacing:.12em;flex:none;
+}
+.radio-frequency i{width:7px;height:7px;background:#e35c57;border-radius:50%;box-shadow:0 0 8px #d44949}
+.radio-frequency span{margin-left:auto;color:#f47a6e}
+.radio-messages{flex:1;min-height:65px;overflow:auto;padding:10px 12px;scrollbar-color:#75404a #211218}
+.radio-message{
+  border:1px solid #58303a;border-left:2px solid #b64b50;border-radius:4px;
+  padding:8px 10px;background:#2a171e;margin:0 0 7px;
+}
+.radio-message.outgoing{background:#21151a;border-left-color:#80605b}
+.radio-meta{font-size:10px;font-weight:700;letter-spacing:.06em;color:#e09287}
+.radio-message p{font-size:13px;line-height:1.4;color:#eedbd4;margin:4px 0;overflow-wrap:anywhere}
+.radio-message button{color:#a8dfc9;border-color:#48675e;margin-top:4px}
+.radio-compose{border-top:1px solid #62303a;padding:9px 12px;flex:none}
+.radio-compose label{display:block;font-size:10px;letter-spacing:.1em;color:#cfa29b;margin-bottom:4px;text-transform:uppercase}
+.radio-compose select,.radio-compose input{
+  background:#160d12;color:#f1e2da;border:1px solid #70333e;border-radius:4px;
+  font:inherit;font-size:13px;padding:7px;min-width:0;
+}
+.radio-compose select{width:100%}.radio-commands{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+.radio-compose form{display:flex;gap:5px}.radio-compose input{flex:1}.radio-compose form button{padding:6px 10px;font-size:12px}
+@media(max-width:620px){
+  .radio-panel{top:8px;left:8px;width:calc(100% - 16px);height:calc(100% - 90px)}
+  .radio-head{padding:6px 9px}.radio-head strong{font-size:16px}.radio-frequency{padding:5px 9px}
+  .radio-compose{padding:6px 8px}.radio-commands button{padding:4px 6px}
+  .menu-content{padding-left:13px}.top-right{gap:4px}.radio-quick{padding:6px}
+}
+@media(prefers-reduced-motion:reduce){.viewport.danger:after{animation:none}}

@@ -65,5 +65,4 @@ Sound starts after a user gesture. Settings include volume, brightness and camer
 
 Run `npm test` for the automated checks and `npm run build` to rebuild the standalone HTML. No package installation is needed.
 
-All environment and character art is drawn procedurally in the game. Audio is synthesized in the browser.
-
+Higgsfield image generation could not be submitted because the connected account had no credits. The game uses locally drawn original art throughout. The survival action uses non-graphic pushing and distraction, without a weapon system.
